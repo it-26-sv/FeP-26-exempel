@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lektion 11</title>
+</head>
+<body>
+    
+
+    <script>
+        const products =  [ 
+            { name: "Kaffe", price: 3, stock: 100}, 
+            { name: "Munk", price: 3.5, stock: 15}, 
+            { name: "Bulle", price: 3, stock: 0},
+            { name: "Öl", price: 8, stock: 0},
+            { name: "Tårta", price: 15, stock: 2},
+            { name: "Glass", price: 4, stock: 45}
+        ];
+
+        function listProducts(prodArr, title = "Products") {
+            const prodList = document.createElement('ul');
+
+            prodArr.forEach(p => {
+                const prodItem = document.createElement('li');
+                prodItem.textContent = `
+                    ${p.name} kostar ${p.price} €, lagersaldo: ${p.stock}
+                `;
+                prodList.append(prodItem);
+            });
+            
+            const listTitle = document.createElement('h3');
+            listTitle.textContent = title;
+            document.body.append(listTitle);
+            document.body.append(prodList);
+        }
+
+        listProducts(products, "Produkter");
+
+        // Black Friday: 20% rabatt på alla produkter!
+        const campaign = products
+            .map(p => ({...p, price: Number((p.price*0.8).toFixed(2))}));
+
+        console.log(campaign)
+        listProducts(campaign, "Black Friday offer!");
+
+        // Endast produkter som finns på lager
+        const available = products.filter(p => p.stock > 0);
+        console.log(available);
+        listProducts(available, "Produkter på lager:");
+
+
+    </script>
+</body>
+</html>
