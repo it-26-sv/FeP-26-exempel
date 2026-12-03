@@ -18,6 +18,12 @@
             { name: "Glass", price: 4, stock: 45}
         ];
 
+        function appendToBody(elements) {
+            elements.forEach(e => {
+                document.body.append(e);
+            })
+        }
+
         function listProducts(prodArr, title = "Products") {
             const prodList = document.createElement('ul');
 
@@ -36,8 +42,9 @@
             
             const listTitle = document.createElement('h3');
             listTitle.textContent = title;
-            document.body.append(listTitle);
-            document.body.append(prodList);
+            
+            return [listTitle, prodList]
+  
         }
 
         function searchProduct(prodArr, searchName) {
@@ -47,19 +54,23 @@
             //return prodArr.find(prod => prod.name.toLowerCase() === searchName.toLowerCase());
         }
 
-        listProducts(products, "Produkter");
+        appendToBody(listProducts(products, "Produkter"));
+
+        // Endast produkter som finns på lager
+        const available = products.filter(p => p.stock > 0);
+        console.log(available);
+        appendToBody(listProducts(available, "Produkter på lager:"));
 
         // Black Friday: 20% rabatt på alla produkter!
         const campaign = products
             .map(p => ({...p, price: Number((p.price*0.8).toFixed(2))}));
 
         console.log(campaign)
-        listProducts(campaign, "Black Friday offer!");
+        appendToBody(listProducts(campaign, "Black Friday offer!"));
 
-        // Endast produkter som finns på lager
-        const available = products.filter(p => p.stock > 0);
-        console.log(available);
-        listProducts(available, "Produkter på lager:");
+        // Endast Black Friday-produkter som finns på lager
+        const campaignAvailable = campaign.filter(p => p.stock > 0);
+        appendToBody(listProducts(campaign, campaignAvailable, "Black Friday-produkter på lager:"));
 
 
     </script>
