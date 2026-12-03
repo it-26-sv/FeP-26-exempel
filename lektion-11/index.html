@@ -23,8 +23,13 @@
 
             prodArr.forEach(p => {
                 const prodItem = document.createElement('li');
+
+                // ternary operator:
+                //let stockInfo = (p.stock <= 0) ? " - SLUT PÅ LAGER!" : "";
+
                 prodItem.textContent = `
                     ${p.name} kostar ${p.price} €, lagersaldo: ${p.stock}
+                    ${(p.stock <= 0) ? " - SLUT PÅ LAGER!" : ""}
                 `;
                 prodList.append(prodItem);
             });
@@ -33,6 +38,13 @@
             listTitle.textContent = title;
             document.body.append(listTitle);
             document.body.append(prodList);
+        }
+
+        function searchProduct(prodArr, searchName) {
+            return prodArr.find(prod => prod.name === searchName);
+            
+            // Förbättrad version som hittar oberoende av stora/små bokstäver:
+            //return prodArr.find(prod => prod.name.toLowerCase() === searchName.toLowerCase());
         }
 
         listProducts(products, "Produkter");
